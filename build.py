@@ -100,6 +100,10 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
+    # The published pages use root-relative URLs, so ship shared assets beside
+    # the generated homepage and article pages.
+    shutil.copy2(ROOT / "styles.css", OUT / "styles.css")
+    shutil.copy2(ROOT / "search.js", OUT / "search.js")
     posts = load_posts()
     for post in posts:
         slug = re.sub(r"[^a-z0-9-]+", "-", post.get("id", "reflection").lower()).strip("-")
