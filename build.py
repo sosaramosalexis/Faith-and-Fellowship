@@ -147,6 +147,23 @@ def main() -> None:
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
     urls = [f"<url><loc>{BASE}/</loc></url>"] + [f"<url><loc>{BASE}/posts/{re.sub(r'[^a-z0-9-]+', '-', p.get('id','reflection').lower()).strip('-')}/</loc><lastmod>{html.escape(p.get('date',''))}</lastmod></url>" for p in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>', encoding="utf-8")
+    rss_items = []
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    for post in posts:
+        slug = re.sub(r"[^a-z0-9-]+", "-", post.get("id", "reflection").lower()).strip("-")
+        link = f"{BASE}/posts/{slug}/"
+        title = html.escape(post.get("title", "A reflection"))
+        excerpt = html.escape(post.get("excerpt", "A reflection on faith and scripture."))
+        published = post.get("date", "")
+        try:
+            pub_date = format_datetime(datetime.strptime(published, "%Y-%m-%d").replace(tzinfo=timezone.utc))
+        except ValueError:
+            pub_date = ""
+        date_tag = f"<pubDate>{pub_date}</pubDate>" if pub_date else ""
+        rss_items.append(f"<item><title>{title}</title><link>{link}</link><guid isPermaLink=\"true\">{link}</guid>{date_tag}<description>{excerpt}</description></item>")
+    rss = '<?xml version="1.0" encoding="UTF-8"?>\\n' + f'<rss version="2.0"><channel><title>Faith &amp; Fellowship</title><link>{BASE}/</link><description>New Christian reflections on scripture, grace, and following Jesus.</description><language>en-us</language><atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml" xmlns:atom="http://www.w3.org/2005/Atom"/>{"".join(rss_items)}</channel></rss>'
+    (OUT / "rss.xml").write_text(rss, encoding="utf-8")
     (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#17382f"/><path d="M32 10l5.3 16.7L54 32l-16.7 5.3L32 54l-5.3-16.7L10 32l16.7-5.3z" fill="#e7bd79"/></svg>', encoding="utf-8")
     print(f"Built homepage and {len(posts)} article pages in {OUT}")
 
