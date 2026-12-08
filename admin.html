@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101714">
+  <title>Writing desk · Faith &amp; Fellowship</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101714;--panel:#17211c;--raised:#1d2922;--line:#304137;--ink:#e8eee7;--muted:#a2b0a4;--gold:#dfba78;--green:#84b79a;--red:#e99a91;font:15px/1.55 "DM Sans",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2));position:sticky;top:0;background:#101714f2;backdrop-filter:blur(10px);z-index:2}.brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;font-weight:700}.mark{height:30px;width:30px;border-radius:50%;display:grid;place-items:center;color:#17382f;background:var(--gold)}.top a.back{color:var(--muted);font-size:.84rem;text-decoration:none}.top a.back:hover{color:var(--gold)}main{max-width:1180px;margin:0 auto;padding:38px 22px 80px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.16em;color:var(--gold)}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}h1{font-size:2.6rem;margin:7px 0 2px}h2{font-size:1.45rem;margin:0 0 15px}.sub{margin:0;color:var(--muted);font-size:.87rem}.btn{border:1px solid var(--line);border-radius:6px;padding:10px 15px;background:var(--raised);color:var(--ink);font-size:.83rem}.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--gold);border-color:var(--gold);color:#18251d;font-weight:700}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:wait}.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:24px}.login{max-width:610px}.login p{font-size:.88rem;color:var(--muted)}.login strong{color:var(--ink)}.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px}.posts{align-self:start;position:sticky;top:91px}.post-list{display:grid;gap:7px;max-height:65vh;overflow:auto}.post-choice{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--ink);padding:11px}.post-choice:hover,.post-choice.active{background:var(--raised);border-color:var(--line)}.post-choice b{display:block;font-weight:600;font-size:.84rem}.post-choice span{display:block;color:var(--muted);font-size:.72rem;margin-top:4px}.empty{font-size:.82rem;color:var(--muted)}label{display:block;color:var(--muted);font-size:.75rem;margin:0 0 6px}input,textarea{width:100%;background:#101714;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:11px 12px;outline:none}input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #dfba7820}textarea{resize:vertical;min-height:86px}.field{margin:0 0 16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.body-field{min-height:280px}.hint{color:var(--muted);font-size:.74rem;margin:-8px 0 16px}.actions{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding-top:17px;margin-top:19px}.actions .push{margin-left:auto}.status{font-size:.79rem;color:var(--muted);min-height:1.3em;margin:14px 0 0}.status.error{color:var(--red)}.status.ok{color:var(--green)}.remember{display:flex;align-items:center;gap:9px;margin:14px 0;color:var(--muted)}.remember input{width:auto}.hidden{display:none!important}.token-note{border-left:2px solid var(--gold);padding:10px 13px;background:#dfba780c}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){main{padding:28px 15px 55px}.intro{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.posts{position:static}.post-list{max-height:230px}.two{grid-template-columns:1fr;gap:0}.body-field{min-height:220px}.top{padding:0 16px}h1{font-size:2.1rem}.panel{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/Faith-and-Fellowship/"><span class="mark">✦</span><span>Faith &amp; Fellowship <span style="font-weight:400;color:var(--muted)">/ writing desk</span></span></a><a class="back" href="/Faith-and-Fellowship/">← View the blog</a></header>
+  <main>
+    <section class="intro"><div><span class="eyebrow">YOUR PRIVATE WRITING DESK</span><h1>Write and publish</h1><p class="sub">Create a reflection, update a draft, or edit something already published.</p></div></section>
+    <section id="login" class="panel login">
+      <h2>Connect to your blog</h2>
+      <p class="token-note">Use a GitHub fine-grained token for <strong>sosaramosalexis/Faith-and-Fellowship</strong> with <strong>Contents: read and write</strong>. The token is sent only to GitHub’s API. It stays in this browser tab unless you choose to remember it on this device.</p>
+      <div class="field"><label for="token">GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+      <label class="remember"><input id="remember" type="checkbox"> Remember on this device</label>
+      <button id="connect" class="btn primary">Connect to blog</button><p id="login-status" class="status" role="status"></p>
+    </section>
+    <section id="desk" class="hidden">
+      <div class="grid">
+        <aside class="panel posts"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 style="margin:0">Your posts</h2><button id="new-post" class="btn">＋ New</button></div><div id="post-list" class="post-list"></div><p id="list-status" class="status" role="status"></p></aside>
+        <form id="editor" class="panel">
+          <div class="two"><div class="field"><label for="title">Title</label><input id="title" required maxlength="180"></div><div class="field"><label for="date">Publication date</label><input id="date" type="date" required></div></div>
+          <div class="two"><div class="field"><label for="author">Author</label><input id="author" value="Alexis Sosa Ramos" required></div><div class="field"><label for="category">Category</label><input id="category" placeholder="Faith, Scripture"></div></div>
+          <div class="field"><label for="excerpt">Short introduction</label><textarea id="excerpt" required maxlength="320" style="min-height:78px"></textarea></div>
+          <div class="field"><label for="image">Image URL <span>(optional)</span></label><input id="image" type="url" placeholder="https://…"></div>
+          <div class="field"><label for="content">Reflection</label><textarea id="content" class="body-field" required placeholder="Write your reflection here. Leave a blank line between paragraphs."></textarea></div>
+          <p class="hint">Separate paragraphs with a blank line. Your changes publish to the blog through GitHub and usually appear after the site rebuild finishes.</p>
+          <div class="actions"><button id="delete" type="button" class="btn danger hidden">Delete post</button><button type="button" id="disconnect" class="btn">Disconnect</button><button type="submit" class="btn primary push" id="save">Publish post</button></div>
+          <p id="editor-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const repo = "sosaramosalexis/Faith-and-Fellowship";
+  let token = "", selectedPath = "", selectedSha = "", posts = [];
+  const headers = () => ({Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"});
+  const setStatus = (id, text, type = "") => { const node = $(id); node.textContent = text; node.className = `status ${type}`; };
+  const decode = value => { const binary = atob(value.replace(/\n/g, "")); const bytes = Uint8Array.from(binary, char => char.charCodeAt(0)); return new TextDecoder().decode(bytes); };
+  const encode = value => { const bytes = new TextEncoder().encode(value); let binary = ""; bytes.forEach(byte => binary += String.fromCharCode(byte)); return btoa(binary); };
+  const slug = value => value.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "reflection";
+  const api = async (path, options = {}) => {
+    const response = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, { ...options, headers: {...headers(), ...(options.headers || {})}, cache: "no-store" });
+    const data = response.status === 204 ? {} : await response.json();
+    if (!response.ok) throw new Error(data.message || `GitHub returned ${response.status}`);
+    return data;
+  };
+  async function connect() {
+    token = $("token").value.trim() || sessionStorage.getItem("faith-blog-token") || localStorage.getItem("faith-blog-token") || "";
+    if (!token) { setStatus("login-status", "Enter your GitHub token to connect.", "error"); return; }
+    $("connect").disabled = true; setStatus("login-status", "Connecting to your blog…");
+    try {
+      await api("content/posts?ref=main");
+      ( $("remember").checked ? localStorage : sessionStorage ).setItem("faith-blog-token", token);
+      $("login").classList.add("hidden"); $("desk").classList.remove("hidden"); await refreshPosts(); newPost();
+    } catch (error) { token = ""; setStatus("login-status", `Could not connect. Check the token and its Contents read/write access. ${error.message}`, "error"); }
+    finally { $("connect").disabled = false; }
+  }
+  async function refreshPosts() {
+    setStatus("list-status", "Loading posts…");
+    try {
+      const files = await api("content/posts?ref=main");
+      posts = await Promise.all(files.filter(file => file.type === "file" && file.name.endsWith(".json")).map(async file => {
+        const data = await api(`${file.path}?ref=main`);
+        return {path:file.path, sha:data.sha, post:JSON.parse(decode(data.content))};
+      }));
+      posts.sort((a,b) => (b.post.date || "").localeCompare(a.post.date || ""));
+      renderList(); setStatus("list-status", `${posts.length} reflections`);
+    } catch (error) { setStatus("list-status", `Could not load posts: ${error.message}`, "error"); }
+  }
+  function renderList() {
+    const list = $("post-list"); list.replaceChildren();
+    if (!posts.length) { const empty=document.createElement("p"); empty.className="empty"; empty.textContent="No posts found yet."; list.append(empty); return; }
+    for (const item of posts) {
+      const button=document.createElement("button"); button.type="button"; button.className=`post-choice${selectedPath===item.path?" active":""}`;
+      const title=document.createElement("b"); title.textContent=item.post.title || "Untitled reflection";
+      const meta=document.createElement("span"); meta.textContent=`${item.post.date || "No date"} · ${item.post.category || "Faith"}`;
+      button.append(title,meta); button.addEventListener("click",()=>edit(item)); list.append(button);
+    }
+  }
+  function edit(item) {
+    selectedPath=item.path; selectedSha=item.sha; const p=item.post;
+    $("title").value=p.title||""; $("date").value=p.date||""; $("author").value=p.author||"Alexis Sosa Ramos"; $("category").value=p.category||"";
+    $("excerpt").value=p.excerpt||""; $("image").value=p.image||""; $("content").value=p.content||"";
+    $("save").textContent="Save changes"; $("delete").classList.remove("hidden"); setStatus("editor-status", "Editing a published post."); renderList();
+  }
+  function newPost() {
+    selectedPath=""; selectedSha=""; $("editor").reset(); $("author").value="Alexis Sosa Ramos"; $("date").value=new Date().toISOString().slice(0,10);
+    $("save").textContent="Publish post"; $("delete").classList.add("hidden"); setStatus("editor-status", "New reflection · save to publish."); renderList();
+  }
+  async function savePost(event) {
+    event.preventDefault(); const title=$("title").value.trim(); const id=selectedPath ? selectedPath.split("/").pop().replace(/\.json$/,"") : slug(title);
+    const post={id,title,date:$("date").value,author:$("author").value.trim(),excerpt:$("excerpt").value.trim(),category:$("category").value.trim()||"Faith",image:$("image").value.trim(),content:$("content").value.trim()};
+    const path=selectedPath||`content/posts/${id}.json`; const button=$("save"); button.disabled=true; setStatus("editor-status", "Publishing to GitHub…");
+    try {
+      const payload={message:`${selectedPath?"Update":"Publish"}: ${title}`,content:encode(JSON.stringify(post,null,2)+"\n"),sha:selectedSha||undefined,branch:"main"};
+      await api(path,{method:"PUT",body:JSON.stringify(payload)}); selectedPath=path; await refreshPosts(); const saved=posts.find(item=>item.path===path); if(saved) edit(saved); setStatus("editor-status", "Published. GitHub Pages is rebuilding your blog now.", "ok");
+    } catch(error) { setStatus("editor-status", `Could not publish: ${error.message}`, "error"); }
+    finally { button.disabled=false; }
+  }
+  async function deletePost() {
+    if(!selectedPath||!confirm("Delete this post from the blog? This cannot be undone.")) return;
+    $("delete").disabled=true; setStatus("editor-status","Deleting post…");
+    try { await api(selectedPath,{method:"DELETE",body:JSON.stringify({message:`Delete: ${$("title").value.trim()}`,sha:selectedSha,branch:"main"})}); await refreshPosts(); newPost(); setStatus("editor-status","Post deleted. The blog is rebuilding.","ok"); }
+    catch(error) { setStatus("editor-status",`Could not delete: ${error.message}`,"error"); }
+    finally { $("delete").disabled=false; }
+  }
+  function disconnect() { token=""; sessionStorage.removeItem("faith-blog-token"); localStorage.removeItem("faith-blog-token"); $("token").value=""; $("desk").classList.add("hidden"); $("login").classList.remove("hidden"); setStatus("login-status","Disconnected."); }
+  $("connect").addEventListener("click",connect); $("token").addEventListener("keydown",event=>{if(event.key==="Enter")connect()}); $("new-post").addEventListener("click",newPost);
+  $("editor").addEventListener("submit",savePost); $("delete").addEventListener("click",deletePost); $("disconnect").addEventListener("click",disconnect);
+  if(sessionStorage.getItem("faith-blog-token")||localStorage.getItem("faith-blog-token")) setStatus("login-status","A saved token is available in this browser. Connect when you are ready.");
+})();
+</script>
+</body>
+</html>

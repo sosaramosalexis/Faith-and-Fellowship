@@ -87,12 +87,14 @@ def shell(title: str, description: str, body: str, canonical: str, extra_head: s
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/Faith-and-Fellowship/styles.css">{extra_head}
+  <link rel="stylesheet" href="/Faith-and-Fellowship/theme.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="nav-wrap"><a class="brand" href="/Faith-and-Fellowship/" aria-label="Faith and Fellowship home"><span class="brand-mark">✦</span><span>Faith <i>&amp;</i> Fellowship</span></a>
-<nav aria-label="Main navigation"><a href="/Faith-and-Fellowship/">Home</a><a href="/Faith-and-Fellowship/#reflections">Reflections</a><a href="/Faith-and-Fellowship/#about">About</a></nav></div></header>
+<nav aria-label="Main navigation"><a href="/Faith-and-Fellowship/">Home</a><a href="/Faith-and-Fellowship/#reflections">Reflections</a><a href="/Faith-and-Fellowship/#about">About</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button></nav></div></header>
 {body}
 <footer class="footer"><div class="footer-inner"><a class="brand" href="/Faith-and-Fellowship/"><span class="brand-mark">✦</span><span>Faith <i>&amp;</i> Fellowship</span></a><p>Growing in grace, one reflection at a time.</p><small>Written by Alexis Sosa Ramos · © {date.today().year}</small></div></footer>
+<script defer src="/Faith-and-Fellowship/theme.js"></script>
 </body></html>'''
 
 
@@ -104,6 +106,9 @@ def main() -> None:
     # the generated homepage and article pages.
     shutil.copy2(ROOT / "styles.css", OUT / "styles.css")
     shutil.copy2(ROOT / "search.js", OUT / "search.js")
+    shutil.copy2(ROOT / "theme.js", OUT / "theme.js")
+    shutil.copy2(ROOT / "theme.css", OUT / "theme.css")
+    shutil.copy2(ROOT / "admin.html", OUT / "admin.html")
     posts = load_posts()
     for post in posts:
         slug = re.sub(r"[^a-z0-9-]+", "-", post.get("id", "reflection").lower()).strip("-")
