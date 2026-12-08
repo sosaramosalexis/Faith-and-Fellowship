@@ -1,0 +1,5 @@
+source-blog/
+design-reference/
+site/
+__pycache__/
+*.py[cod]
