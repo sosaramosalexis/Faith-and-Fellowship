@@ -34,3 +34,9 @@
 .motion-ready .reveal.in{opacity:1;transform:translateY(0)}
 .theme-transitioning body,.theme-transitioning .site-header,.theme-transitioning .hero,.theme-transitioning .hero-art,.theme-transitioning .post-card,.theme-transitioning .quote-band,.theme-transitioning .footer,.theme-transitioning .share-section,.theme-transitioning .button,.theme-transitioning .theme-toggle{transition:background-color .95s ease,color .95s ease,border-color .95s ease,box-shadow .95s ease,background .95s ease!important}
 @media(prefers-reduced-motion:reduce){.sun,.moon,.night-stars i,.art-star,.hero-art,.motion-ready .reveal{transition:none!important;transform:none!important;opacity:1!important}.moon,.night-stars{display:none!important}}
+
+/* Keep celestial elements in the sky, behind both mountain layers. */
+.sun,.moon,.night-stars{z-index:0}
+.hill-back{z-index:1}
+.hill-front{z-index:2}
+.art-verse,.art-star{z-index:3}
