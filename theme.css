@@ -21,7 +21,7 @@
 /* Gentle day-to-night illustration and scroll reveals */
 .hero-art{background:linear-gradient(155deg,#e9eddf 0%,#dce8df 58%,#d0dfd5 100%);transition:background 1.15s ease}
 .sun{z-index:1;transition:transform 1.15s cubic-bezier(.2,.7,.2,1),opacity .9s ease;transform:translateY(0);opacity:1}
-.moon{position:absolute;z-index:1;width:112px;height:112px;right:24%;top:15%;border-radius:50%;background:#f2e6bd;box-shadow:0 0 34px rgba(242,230,189,.18);opacity:0;transform:translateY(210px) scale(.82);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.moon{position:absolute;z-index:1;width:112px;height:112px;right:24%;top:15%;border-radius:50%;background:#aeb99f;box-shadow:0 0 30px rgba(174,185,159,.16);opacity:0;transform:translateY(210px) scale(.82);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
 .night-stars{position:absolute;inset:0;z-index:1;pointer-events:none}.night-stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#f5edcf;opacity:0;transform:scale(.2);transition:opacity .8s ease,transform .8s ease}.night-stars i:nth-child(1){top:17%;left:22%}.night-stars i:nth-child(2){top:30%;left:68%;width:3px;height:3px}.night-stars i:nth-child(3){top:48%;left:83%;width:5px;height:5px}.night-stars i:nth-child(4){top:12%;left:79%;width:3px;height:3px}.night-stars i:nth-child(5){top:39%;left:43%;width:3px;height:3px}
 .art-star{transition:opacity .6s ease,transform .8s ease}
 :root[data-theme="dark"] .hero-art{background:linear-gradient(155deg,#1b2b32 0%,#172a30 58%,#203a39 100%)}
