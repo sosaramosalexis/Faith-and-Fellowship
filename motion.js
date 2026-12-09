@@ -3,12 +3,12 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) return;
 
-  // Reveal individual article blocks rather than the entire long article.
-  // A full article can be taller than the viewport, preventing a high
-  // IntersectionObserver threshold from ever being reached.
+  // Reveal the article header and each prose block separately.
+  // Never hide the .prose wrapper: its opacity would hide every paragraph
+  // inside it, even after the individual paragraphs have been revealed.
   const targets = document.querySelectorAll(
     ".hero-copy, .hero-art, main > section, .post-card, " +
-    ".article-shell article > *, .article-shell .prose > *, " +
+    ".article-shell article > :not(.prose), .article-shell .prose > *, " +
     ".share-section, .about"
   );
   if (!targets.length) return;
@@ -21,8 +21,9 @@
     }
   });
 
+  const revealAll = () => targets.forEach(element => element.classList.add("in"));
   if (!("IntersectionObserver" in window)) {
-    targets.forEach(element => element.classList.add("in"));
+    revealAll();
     return;
   }
 
@@ -33,7 +34,13 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.01, rootMargin: "0px 0px -20px 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px 0px 0px" });
 
   targets.forEach(element => observer.observe(element));
+
+  // Safety net: content must never remain hidden if an observer event is missed.
+  window.setTimeout(() => {
+    revealAll();
+    observer.disconnect();
+  }, 1800);
 })();
