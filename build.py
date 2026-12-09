@@ -98,6 +98,24 @@ def shell(title: str, description: str, body: str, canonical: str, extra_head: s
 </body></html>'''
 
 
+def share_section(title: str, url: str, description: str) -> str:
+    """Render native sharing and direct social sharing options."""
+    safe_title = html.escape(title, quote=True)
+    safe_url = html.escape(url, quote=True)
+    safe_description = html.escape(description, quote=True)
+    kind = "reflection" if "/posts/" in url else "page"
+    return f"""<section class="share-section" data-share-title="{safe_title}" data-share-url="{safe_url}" data-share-text="{safe_description}">
+<div class="share-copy"><span class="eyebrow">PASS IT ALONG</span><h2>Share this {kind}</h2><p>If this encouraged you, share it with someone.</p></div>
+<div class="share-actions"><button class="share-button share-primary" type="button" data-share-native hidden>Share</button>
+<button class="share-button" type="button" data-share-copy>Copy link</button>
+<a class="share-button" data-share-network="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a class="share-button" data-share-network="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+<a class="share-button" data-share-network="x" target="_blank" rel="noopener noreferrer">X</a>
+<a class="share-button" data-share-network="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a class="share-button" data-share-network="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+<a class="share-button" data-share-network="email">Email</a></div>
+<p class="share-status" data-share-status role="status" aria-live="polite"></p></section>"""
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -106,6 +124,7 @@ def main() -> None:
     # the generated homepage and article pages.
     shutil.copy2(ROOT / "styles.css", OUT / "styles.css")
     shutil.copy2(ROOT / "search.js", OUT / "search.js")
+    shutil.copy2(ROOT / "share.js", OUT / "share.js")
     shutil.copy2(ROOT / "theme.js", OUT / "theme.js")
     shutil.copy2(ROOT / "theme.css", OUT / "theme.css")
     shutil.copy2(ROOT / "push.js", OUT / "push.js")
@@ -124,7 +143,7 @@ def main() -> None:
         article = f'''<main id="main" class="article-shell"><a class="back-link" href="/Faith-and-Fellowship/#reflections">← All reflections</a>
 <article><div class="article-meta"><span>{html.escape(category)}</span><time datetime="{html.escape(published)}">{html.escape(published)}</time></div>
 <h1>{html.escape(title)}</h1><p class="article-deck">{html.escape(excerpt)}</p><p class="byline">By {html.escape(author)}</p>{image_html}
-<div class="prose">{article_body(post.get("content", ""))}</div></article></main>'''
+<div class="prose">{article_body(post.get("content", ""))}</div></article>{share_section(title, f"{BASE}/posts/{slug}/", excerpt)}</main>'''
         folder = OUT / "posts" / slug
         folder.mkdir(parents=True)
         (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/"), encoding="utf-8")
@@ -143,8 +162,8 @@ def main() -> None:
 <section class="reflections section-wrap" id="reflections"><div class="section-heading"><div><span class="eyebrow">THE JOURNAL</span><h2>Recent reflections</h2><p>Notes from the journey of learning to live by the Word.</p></div><label class="search"><span class="sr-only">Search reflections</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search reflections…"></label></div>
 <div class="post-grid">{''.join(cards)}</div><p class="no-results" id="no-results" hidden>No reflections match that search. Try another word.</p></section>
 <section class="push-optin section-wrap" id="push-notifications" hidden><div><span class="eyebrow">STAY CONNECTED</span><h2>New reflections, delivered.</h2><p>Receive an optional browser notification when a new reflection is published. No email address or public profile is collected. Your browser creates a private push subscription that is stored securely to deliver notifications.</p><button class="button" id="push-enable" type="button">Enable notifications</button><button class="button" id="push-disable" type="button" hidden>Turn off notifications</button><p id="push-status" role="status" aria-live="polite"></p></div></section><section class="quote-band"><div class="quote-mark">“</div><blockquote>Let all that you do be done in love.</blockquote><cite>1 CORINTHIANS 16:14</cite></section>
-<section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><span class="eyebrow">A NOTE FROM ALEXIS</span><h2>Faith is a journey<br>we take together.</h2></div><div class="about-copy"><p>Welcome to my little corner for scripture study and honest reflection. I write to better understand what I believe, to remember the grace I’ve received, and to share the questions along the way.</p><p>May these words point you back to the hope found in Jesus.</p></div></section></main>'''
-    extra = '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
+{share_section("Faith & Fellowship", BASE + "/", "Christian reflections on scripture, grace, and following Jesus.")}<section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><span class="eyebrow">A NOTE FROM ALEXIS</span><h2>Faith is a journey<br>we take together.</h2></div><div class="about-copy"><p>Welcome to my little corner for scripture study and honest reflection. I write to better understand what I believe, to remember the grace I’ve received, and to share the questions along the way.</p><p>May these words point you back to the hope found in Jesus.</p></div></section></main>'''
+    extra = '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/share.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
     (OUT / "index.html").write_text(shell("A little space to grow in faith", "Honest Christian reflections on scripture, grace, and following Jesus in everyday life.", home, BASE + "/", extra), encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
     urls = [f"<url><loc>{BASE}/</loc></url>"] + [f"<url><loc>{BASE}/posts/{re.sub(r'[^a-z0-9-]+', '-', p.get('id','reflection').lower()).strip('-')}/</loc><lastmod>{html.escape(p.get('date',''))}</lastmod></url>" for p in posts]
