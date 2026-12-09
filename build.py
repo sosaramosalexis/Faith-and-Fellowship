@@ -108,6 +108,8 @@ def main() -> None:
     shutil.copy2(ROOT / "search.js", OUT / "search.js")
     shutil.copy2(ROOT / "theme.js", OUT / "theme.js")
     shutil.copy2(ROOT / "theme.css", OUT / "theme.css")
+    shutil.copy2(ROOT / "push.js", OUT / "push.js")
+    shutil.copy2(ROOT / "sw.js", OUT / "sw.js")
     shutil.copy2(ROOT / "admin.html", OUT / "admin.html")
     posts = load_posts()
     for post in posts:
@@ -140,9 +142,9 @@ def main() -> None:
 <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="art-verse">“Be still, and know<br>that I am God.”<small>PSALM 46:10</small></span><span class="art-star">✳</span></div></div><div class="hero-foot"><span>WORDS TO CARRY WITH YOU</span><span>✦ &nbsp; A journal of faith &amp; becoming</span></div></section>
 <section class="reflections section-wrap" id="reflections"><div class="section-heading"><div><span class="eyebrow">THE JOURNAL</span><h2>Recent reflections</h2><p>Notes from the journey of learning to live by the Word.</p></div><label class="search"><span class="sr-only">Search reflections</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search reflections…"></label></div>
 <div class="post-grid">{''.join(cards)}</div><p class="no-results" id="no-results" hidden>No reflections match that search. Try another word.</p></section>
-<section class="quote-band"><div class="quote-mark">“</div><blockquote>Let all that you do be done in love.</blockquote><cite>1 CORINTHIANS 16:14</cite></section>
+<section class="push-optin section-wrap" id="push-notifications" hidden><div><span class="eyebrow">STAY CONNECTED</span><h2>New reflections, delivered.</h2><p>Receive an optional browser notification when a new reflection is published.</p><button class="button" id="push-enable" type="button">Enable notifications</button><p id="push-status" role="status" aria-live="polite"></p></div></section><section class="quote-band"><div class="quote-mark">“</div><blockquote>Let all that you do be done in love.</blockquote><cite>1 CORINTHIANS 16:14</cite></section>
 <section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><span class="eyebrow">A NOTE FROM ALEXIS</span><h2>Faith is a journey<br>we take together.</h2></div><div class="about-copy"><p>Welcome to my little corner for scripture study and honest reflection. I write to better understand what I believe, to remember the grace I’ve received, and to share the questions along the way.</p><p>May these words point you back to the hope found in Jesus.</p></div></section></main>'''
-    extra = '<script defer src="/Faith-and-Fellowship/search.js"></script>'
+    extra = '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
     (OUT / "index.html").write_text(shell("A little space to grow in faith", "Honest Christian reflections on scripture, grace, and following Jesus in everyday life.", home, BASE + "/", extra), encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
     urls = [f"<url><loc>{BASE}/</loc></url>"] + [f"<url><loc>{BASE}/posts/{re.sub(r'[^a-z0-9-]+', '-', p.get('id','reflection').lower()).strip('-')}/</loc><lastmod>{html.escape(p.get('date',''))}</lastmod></url>" for p in posts]
