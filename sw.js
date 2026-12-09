@@ -1,0 +1,2 @@
+self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){}e.waitUntil(self.registration.showNotification(d.title||"Faith & Fellowship",{body:d.body||"A new reflection is available.",icon:"/Faith-and-Fellowship/favicon.svg",data:{url:d.url||"/Faith-and-Fellowship/"}}));});
+self.addEventListener("notificationclick",e=>{e.notification.close();const u=new URL(e.notification.data?.url||"/Faith-and-Fellowship/",self.location.origin).href;e.waitUntil(clients.openWindow(u));});
