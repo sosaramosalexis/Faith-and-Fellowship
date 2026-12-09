@@ -17,3 +17,20 @@
 :root[data-theme="dark"] .quote-band cite{color:#c7c9b7}
 :root[data-theme="dark"] .about-icon{border-color:#796a4d;color:var(--gold)}
 @media(max-width:500px){.theme-toggle{min-width:34px;justify-content:center;padding:0 8px}.theme-toggle .theme-label{display:none}}
+
+/* Gentle day-to-night illustration and scroll reveals */
+.hero-art{background:linear-gradient(155deg,#e9eddf 0%,#dce8df 58%,#d0dfd5 100%);transition:background 1.15s ease}
+.sun{z-index:1;transition:transform 1.15s cubic-bezier(.2,.7,.2,1),opacity .9s ease;transform:translateY(0);opacity:1}
+.moon{position:absolute;z-index:1;width:112px;height:112px;right:24%;top:15%;border-radius:50%;background:#f2e6bd;box-shadow:0 0 34px rgba(242,230,189,.18);opacity:0;transform:translateY(210px) scale(.82);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.night-stars{position:absolute;inset:0;z-index:1;pointer-events:none}.night-stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#f5edcf;opacity:0;transform:scale(.2);transition:opacity .8s ease,transform .8s ease}.night-stars i:nth-child(1){top:17%;left:22%}.night-stars i:nth-child(2){top:30%;left:68%;width:3px;height:3px}.night-stars i:nth-child(3){top:48%;left:83%;width:5px;height:5px}.night-stars i:nth-child(4){top:12%;left:79%;width:3px;height:3px}.night-stars i:nth-child(5){top:39%;left:43%;width:3px;height:3px}
+.art-star{transition:opacity .6s ease,transform .8s ease}
+:root[data-theme="dark"] .hero-art{background:linear-gradient(155deg,#1b2b32 0%,#172a30 58%,#203a39 100%)}
+:root[data-theme="dark"] .sun{transform:translateY(250px) scale(.78);opacity:0}
+:root[data-theme="dark"] .moon{opacity:1;transform:translateY(0) scale(1)}
+:root[data-theme="dark"] .night-stars i{opacity:1;transform:scale(1)}
+:root[data-theme="dark"] .hill-back{background:#425d57}:root[data-theme="dark"] .hill-front{background:#263f3b}
+:root[data-theme="dark"] .art-verse{color:#e5e8d9}:root[data-theme="dark"] .art-verse small{color:#b6c8b9}:root[data-theme="dark"] .art-star{opacity:.12;transform:rotate(45deg)}
+.motion-ready .reveal{opacity:0;transform:translateY(22px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .reveal.in{opacity:1;transform:translateY(0)}
+.theme-transitioning body,.theme-transitioning .site-header,.theme-transitioning .hero,.theme-transitioning .hero-art,.theme-transitioning .post-card,.theme-transitioning .quote-band,.theme-transitioning .footer,.theme-transitioning .share-section,.theme-transitioning .button,.theme-transitioning .theme-toggle{transition:background-color .95s ease,color .95s ease,border-color .95s ease,box-shadow .95s ease,background .95s ease!important}
+@media(prefers-reduced-motion:reduce){.sun,.moon,.night-stars i,.art-star,.hero-art,.motion-ready .reveal{transition:none!important;transform:none!important;opacity:1!important}.moon,.night-stars{display:none!important}}
