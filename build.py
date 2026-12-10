@@ -147,7 +147,7 @@ def main() -> None:
 <div class="prose">{article_body(post.get("content", ""))}</div></article>{share_section(title, f"{BASE}/posts/{slug}/", excerpt)}</main>'''
         folder = OUT / "posts" / slug
         folder.mkdir(parents=True)
-        (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/"), encoding="utf-8")
+        (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/", '<script defer src="/Faith-and-Fellowship/share.js"></script>'), encoding="utf-8")
 
     cards = []
     for post in posts:
