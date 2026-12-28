@@ -154,7 +154,7 @@ def main() -> None:
         published = post.get("date", "")
         image = post.get("image", "")
         if image.startswith("https://images.unsplash.com/"):
-            image = re.sub(r"([?&])w=\\d+", r"\\1w=1200", image)
+            image = re.sub(r"([?&])w=\d+", r"\1w=1200", image)
         image_alt = post.get("imageAlt") or title
         image_html = f'<img class="article-image" src="{html.escape(image, quote=True)}" alt="{html.escape(image_alt, quote=True)}" loading="eager" decoding="async" fetchpriority="high">' if image.startswith(("https://", "http://")) else ""
         article = f'''<main id="main" class="article-shell"><a class="back-link" href="/Faith-and-Fellowship/#reflections">← All reflections</a>
