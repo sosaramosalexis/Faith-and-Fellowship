@@ -103,6 +103,8 @@ def share_section(title: str, url: str, description: str) -> str:
     safe_title = html.escape(title, quote=True)
     safe_url = html.escape(url, quote=True)
     safe_description = html.escape(description, quote=True)
+    qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&margin=10&data=https%3A%2F%2Fsosaramosalexis.github.io%2FFaith-and-Fellowship%2F"
+    safe_qr_url = html.escape(qr_url, quote=True)
     kind = "reflection" if "/posts/" in url else "page"
     return f"""<section class="share-section" data-share-title="{safe_title}" data-share-url="{safe_url}" data-share-text="{safe_description}">
 <div class="share-copy"><span class="eyebrow">PASS IT ALONG</span><h2>Share this {kind}</h2><p>If this encouraged you, share it with someone.</p></div>
@@ -114,6 +116,7 @@ def share_section(title: str, url: str, description: str) -> str:
 <a class="share-button" data-share-network="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
 <a class="share-button" data-share-network="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
 <a class="share-button" data-share-network="email">Email</a></div>
+<div class="share-qr"><img src="{safe_qr_url}" alt="QR code to visit Faith and Fellowship" width="144" height="144" loading="lazy"><div class="share-qr-copy"><strong>Prefer to share in person?</strong><p>Scan this code to open the Faith &amp; Fellowship homepage.</p><a href="{safe_qr_url}" target="_blank" rel="noopener noreferrer">Open QR image to save or print</a></div></div>
 <p class="share-status" data-share-status role="status" aria-live="polite"></p></section>"""
 
 def main() -> None:
