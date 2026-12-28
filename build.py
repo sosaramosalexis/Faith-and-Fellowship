@@ -73,7 +73,10 @@ def load_posts() -> list[dict]:
     return posts
 
 
-def shell(title: str, description: str, body: str, canonical: str, extra_head: str = "") -> str:
+def shell(title: str, description: str, body: str, canonical: str, extra_head: str = "", og_type: str = "website", image_url: str = "") -> str:
+    safe_image = html.escape(image_url, quote=True) if image_url.startswith(("https://", "http://")) else ""
+    image_meta = (f"<meta property='og:image' content='{safe_image}'><meta property='og:image:alt' content='{html.escape(title, quote=True)}'><meta name='twitter:image' content='{safe_image}'>" if safe_image else "")
+    twitter_card = "summary_large_image" if safe_image else "summary"
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -81,8 +84,10 @@ def shell(title: str, description: str, body: str, canonical: str, extra_head: s
   <title>{html.escape(title)} · Faith &amp; Fellowship</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
-  <meta property="og:type" content="article"><meta property="og:title" content="{html.escape(title, quote=True)}">
+  <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Faith &amp; Fellowship">
+  <meta property="og:title" content="{html.escape(title, quote=True)}">
   <meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}">
+  {image_meta}<meta name="twitter:card" content="{twitter_card}"><meta name="twitter:title" content="{html.escape(title, quote=True)}"><meta name="twitter:description" content="{html.escape(description, quote=True)}">
   <meta name="theme-color" content="#17382f"><link rel="icon" href="/Faith-and-Fellowship/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -150,7 +155,7 @@ def main() -> None:
 <div class="prose">{article_body(post.get("content", ""))}</div></article>{share_section(title, f"{BASE}/posts/{slug}/", excerpt)}</main>'''
         folder = OUT / "posts" / slug
         folder.mkdir(parents=True)
-        (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/", '<script defer src="/Faith-and-Fellowship/share.js"></script>'), encoding="utf-8")
+        (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/", '<script defer src="/Faith-and-Fellowship/share.js"></script>', og_type="article", image_url=image), encoding="utf-8")
 
     cards = []
     for post in posts:
@@ -168,7 +173,7 @@ def main() -> None:
 <section class="push-optin section-wrap" id="push-notifications" hidden><div><span class="eyebrow">STAY CONNECTED</span><h2>New reflections, delivered.</h2><p>Receive an optional browser notification when a new reflection is published. No email address or public profile is collected. Your browser creates a private push subscription that is stored securely to deliver notifications.</p><button class="button" id="push-enable" type="button">Enable notifications</button><button class="button" id="push-disable" type="button" hidden>Turn off notifications</button><p id="push-status" role="status" aria-live="polite"></p></div></section><section class="quote-band"><div class="quote-mark">“</div><blockquote>Let all that you do be done with love.</blockquote><cite>1 CORINTHIANS 16:14 (NKJV)</cite></section>
 {share_section("Faith & Fellowship", BASE + "/", "Christian reflections on scripture, grace, and following Jesus.")}<section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><span class="eyebrow">A NOTE FROM ALEXIS</span><h2>Faith is a journey<br>we take together.</h2></div><div class="about-copy"><p>Welcome to my little corner for scripture study and honest reflection. I write to better understand what I believe, to remember the grace I’ve received, and to share the questions along the way.</p><p>May these words point you back to the hope found in Jesus.</p></div></section></main>'''
     extra = '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/share.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
-    (OUT / "index.html").write_text(shell("A little space to grow in faith", "Honest Christian reflections on scripture, grace, and following Jesus in everyday life.", home, BASE + "/", extra), encoding="utf-8")
+    (OUT / "index.html").write_text(shell("A little space to grow in faith", "Honest Christian reflections on scripture, grace, and following Jesus in everyday life.", home, BASE + "/", extra, image_url=posts[0].get("image", "") if posts else ""), encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
     urls = [f"<url><loc>{BASE}/</loc></url>"] + [f"<url><loc>{BASE}/posts/{re.sub(r'[^a-z0-9-]+', '-', p.get('id','reflection').lower()).strip('-')}/</loc><lastmod>{html.escape(p.get('date',''))}</lastmod></url>" for p in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>', encoding="utf-8")
