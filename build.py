@@ -144,6 +144,10 @@ def main() -> None:
     shutil.copy2(ROOT / "push.js", OUT / "push.js")
     shutil.copy2(ROOT / "sw.js", OUT / "sw.js")
     shutil.copy2(ROOT / "admin.html", OUT / "admin.html")
+    # Preserve Google Search Console HTML-file verification in the published root.
+    google_verification = ROOT / "google9524991f017a409c.html"
+    if google_verification.is_file():
+        shutil.copy2(google_verification, OUT / google_verification.name)
     posts = load_posts()
     for post in posts:
         slug = re.sub(r"[^a-z0-9-]+", "-", post.get("id", "reflection").lower()).strip("-")
