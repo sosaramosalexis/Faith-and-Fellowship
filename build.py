@@ -153,7 +153,10 @@ def main() -> None:
         author = post.get("author", "Alexis Sosa Ramos")
         published = post.get("date", "")
         image = post.get("image", "")
-        image_html = f'<img class="article-image" src="{html.escape(image, quote=True)}" alt="" loading="eager">' if image.startswith(("https://", "http://")) else ""
+        if image.startswith("https://images.unsplash.com/"):
+            image = re.sub(r"([?&])w=\\d+", r"\\1w=1200", image)
+        image_alt = post.get("imageAlt") or title
+        image_html = f'<img class="article-image" src="{html.escape(image, quote=True)}" alt="{html.escape(image_alt, quote=True)}" loading="eager" decoding="async" fetchpriority="high">' if image.startswith(("https://", "http://")) else ""
         article = f'''<main id="main" class="article-shell"><a class="back-link" href="/Faith-and-Fellowship/#reflections">← All reflections</a>
 <article><div class="article-meta"><span>{html.escape(category)}</span><time datetime="{html.escape(published)}">{html.escape(published)}</time></div>
 <h1>{html.escape(title)}</h1><p class="article-deck">{html.escape(excerpt)}</p><p class="byline">By {html.escape(author)}</p>{image_html}
