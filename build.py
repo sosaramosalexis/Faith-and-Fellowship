@@ -73,6 +73,11 @@ def load_posts() -> list[dict]:
     return posts
 
 
+def json_ld(data: dict) -> str:
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
 def shell(title: str, description: str, body: str, canonical: str, extra_head: str = "", og_type: str = "website", image_url: str = "") -> str:
     safe_image = html.escape(image_url, quote=True) if image_url.startswith(("https://", "http://")) else ""
     image_meta = (f"<meta property='og:image' content='{safe_image}'><meta property='og:image:alt' content='{html.escape(title, quote=True)}'><meta name='twitter:image' content='{safe_image}'>" if safe_image else "")
@@ -155,7 +160,24 @@ def main() -> None:
 <div class="prose">{article_body(post.get("content", ""))}</div></article>{share_section(title, f"{BASE}/posts/{slug}/", excerpt)}</main>'''
         folder = OUT / "posts" / slug
         folder.mkdir(parents=True)
-        (folder / "index.html").write_text(shell(title, excerpt, article, f"{BASE}/posts/{slug}/", '<script defer src="/Faith-and-Fellowship/share.js"></script>', og_type="article", image_url=image), encoding="utf-8")
+        article_url = f"{BASE}/posts/{slug}/"
+        article_schema = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "@id": article_url + "#article",
+            "headline": title,
+            "description": excerpt,
+            "datePublished": published,
+            "author": {"@type": "Person", "name": author},
+            "publisher": {"@type": "Organization", "name": "Faith & Fellowship", "url": BASE + "/"},
+            "mainEntityOfPage": {"@type": "WebPage", "@id": article_url},
+            "isPartOf": {"@type": "Blog", "name": "Faith & Fellowship", "url": BASE + "/"},
+            "inLanguage": "en",
+            **({"image": image} if image.startswith(("https://", "http://")) else {}),
+            **({"articleSection": category} if category else {}),
+        }
+        article_head = json_ld(article_schema) + '<script defer src="/Faith-and-Fellowship/share.js"></script>'
+        (folder / "index.html").write_text(shell(title, excerpt, article, article_url, article_head, og_type="article", image_url=image), encoding="utf-8")
 
     cards = []
     for post in posts:
@@ -172,7 +194,16 @@ def main() -> None:
 <div class="post-grid">{''.join(cards)}</div><p class="no-results" id="no-results" hidden>No reflections match that search. Try another word.</p></section>
 <section class="push-optin section-wrap" id="push-notifications" hidden><div><span class="eyebrow">STAY CONNECTED</span><h2>New reflections, delivered.</h2><p>Receive an optional browser notification when a new reflection is published. No email address or public profile is collected. Your browser creates a private push subscription that is stored securely to deliver notifications.</p><button class="button" id="push-enable" type="button">Enable notifications</button><button class="button" id="push-disable" type="button" hidden>Turn off notifications</button><p id="push-status" role="status" aria-live="polite"></p></div></section><section class="quote-band"><div class="quote-mark">“</div><blockquote>Let all that you do be done with love.</blockquote><cite>1 CORINTHIANS 16:14 (NKJV)</cite></section>
 {share_section("Faith & Fellowship", BASE + "/", "Christian reflections on scripture, grace, and following Jesus.")}<section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><span class="eyebrow">A NOTE FROM ALEXIS</span><h2>Faith is a journey<br>we take together.</h2></div><div class="about-copy"><p>Welcome to my little corner for scripture study and honest reflection. I write to better understand what I believe, to remember the grace I’ve received, and to share the questions along the way.</p><p>May these words point you back to the hope found in Jesus.</p></div></section></main>'''
-    extra = '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/share.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
+    site_schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Faith & Fellowship", "inLanguage": "en", "publisher": {"@id": BASE + "/#publisher"}},
+            {"@type": "Blog", "@id": BASE + "/#blog", "url": BASE + "/", "name": "Faith & Fellowship", "description": "Christian reflections on scripture, grace, and following Jesus.", "inLanguage": "en", "author": {"@id": BASE + "/#author"}, "publisher": {"@id": BASE + "/#publisher"}},
+            {"@type": "Organization", "@id": BASE + "/#publisher", "name": "Faith & Fellowship", "url": BASE + "/"},
+            {"@type": "Person", "@id": BASE + "/#author", "name": "Alexis Sosa Ramos"}
+        ]
+    }
+    extra = json_ld(site_schema) + '<script>window.FF_PUSH_CONFIG = {enabled:false, workerUrl:""};</script><script defer src="/Faith-and-Fellowship/search.js"></script><script defer src="/Faith-and-Fellowship/share.js"></script><script defer src="/Faith-and-Fellowship/push.js"></script>'
     (OUT / "index.html").write_text(shell("A little space to grow in faith", "Honest Christian reflections on scripture, grace, and following Jesus in everyday life.", home, BASE + "/", extra, image_url=posts[0].get("image", "") if posts else ""), encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8")
     urls = [f"<url><loc>{BASE}/</loc></url>"] + [f"<url><loc>{BASE}/posts/{re.sub(r'[^a-z0-9-]+', '-', p.get('id','reflection').lower()).strip('-')}/</loc><lastmod>{html.escape(p.get('date',''))}</lastmod></url>" for p in posts]
